@@ -19,7 +19,7 @@ const AdminLoginPage = () => {
         setLoading(true);
         setError('');
         try {
-            const { data } = await axios.post(`${API_URL}/auth/admin-login`, { email, password });
+            const { data } = await axios.post(`${API_URL}/api/auth/admin-login`, { email, password });
             localStorage.setItem('token', data.token);
             localStorage.setItem('role', data.role || 'admin');
             localStorage.setItem('name', data.name || 'Admin');

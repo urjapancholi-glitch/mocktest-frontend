@@ -23,7 +23,7 @@ const RegisterPage = () => {
         setLoading(true);
         setError('');
         try {
-            const { data } = await axios.post(`${API_URL}/auth/register`, { name, email, password });
+            const { data } = await axios.post(`${API_URL}/api/auth/register`, { name, email, password });
             setMessage(data.message);
             setStep('VERIFY');
         } catch (err) {
@@ -38,7 +38,7 @@ const RegisterPage = () => {
         setLoading(true);
         setError('');
         try {
-            const { data } = await axios.post(`${API_URL}/auth/verify-registration`, { email, otp });
+            const { data } = await axios.post(`${API_URL}/api/auth/verify-registration`, { email, otp });
             localStorage.setItem('token', data.token);
             localStorage.setItem('role', data.role);
             localStorage.setItem('name', data.name);
