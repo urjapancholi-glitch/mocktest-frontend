@@ -23,7 +23,7 @@ const RegisterPage = () => {
         setLoading(true);
         setError('');
         try {
-            const { data } = await axios.post(`${API_URL}/api/auth/register`, { name, email, password });
+            const { data } = await axios.post(`${API_URL}/api/users/register`, { name, email, password });
             setMessage(data.message);
             setStep('VERIFY');
         } catch (err) {

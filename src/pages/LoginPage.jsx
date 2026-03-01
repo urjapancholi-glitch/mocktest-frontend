@@ -19,7 +19,7 @@ const LoginPage = () => {
         setLoading(true);
         setError('');
         try {
-            const { data } = await axios.post(`${API_URL}/api/auth/login`, { email, password });
+            const { data } = await axios.post(`${API_URL}/api/users/login`, { email, password });
             localStorage.setItem('token', data.token);
             localStorage.setItem('role', data.role);
             localStorage.setItem('name', data.name);
